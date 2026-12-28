@@ -12,12 +12,12 @@ One Step Less是一个 Windows 桌面启动器，把本机安装的 AI 工具集
 
 ## 下载
 
-- [OneStepLess-Setup-1.3.8.0.exe](https://github.com/nohn3043-arch/One-step-less/releases/latest/download/OneStepLess-Setup-1.3.8.0.exe)（安装包，自包含，无需 .NET）
+- [OneStepLess-Setup-1.3.10.0.exe](https://github.com/nohn3043-arch/One-step-less/releases/latest/download/OneStepLess-Setup-1.3.10.0.exe)（安装包，自包含，无需 .NET）
 - [SHA256SUMS.txt](https://github.com/nohn3043-arch/One-step-less/releases/latest/download/SHA256SUMS.txt)（文件校验值）
 
 ## 安装
 
-双击 `OneStepLess-Setup-1.3.8.0.exe`，跟随安装向导操作：
+双击 `OneStepLess-Setup-1.3.10.0.exe`，跟随安装向导操作：
 
 1. 选择语言（中文 / English）
 2. 选择安装目录（默认为 Program Files，可自选）
@@ -41,7 +41,8 @@ One Step Less是一个 Windows 桌面启动器，把本机安装的 AI 工具集
 - **列表视图至少两列**：列表模式下窗口再窄也保持至少两列，不再缩成单列；个性化里原来的“列表模式列数”选项已移除。
 - **顺滑滚动**：滚轮每个刻度只滚一小段（32 DIP），并带约 0.5 秒缓出动画，滚动手感更接近豆包 / ChatGPT。
 - **Web-AI**：点「添加网页」填写名称、网址和备注，可上传自定义图标或一键抓取站点图标；卡片右键还能更换 / 清除图标、编辑或删除。点「打开」用默认浏览器打开。
-- **网页签到**：点「签到」打开网页清单，先点「打开」在窗口内登录一次（登录态会保留），之后可单站或一键在后台自动点签到。验证码、扫码登录等仍需人工完成，结果建议回原站核验。
+- **网页设置**：Web-AI 工具栏点「设置」，可添加、编辑或彻底删除网页卡片；删除后主页和签到清单同步移除。卡片右键菜单也保留编辑 / 删除。
+- **网页签到**：点「签到」打开网页清单，先点「打开」在窗口内登录一次（登录态会保留），之后可单站或一键自动点签到。点单站签到会弹出完整的可见窗口，脚本先自动关闭营销 / 广告弹窗再找签到按钮；失败时窗口保留，可直接手动关广告、登录或点签到。验证码、扫码登录等仍需人工完成，结果建议回原站核验。签到清单可自定义：点标题旁的齿轮，添加新网页、把已有网页加入签到，或把网页移出签到清单（不影响主页卡片）。
 - **签到可按站点自定义**：不是每个站都有签到福利——点网页卡片右键「编辑」，没有签到的站取消勾选「该站有签到福利」即可不列入清单（也不参与一键签到）；签到按钮文案特殊的站，可在「签到按钮文字」里填自己的词（逗号分隔，如 `每日登录,领积分`），留空用默认的 签到 / 领取 / 打卡。
 - **添加应用**：点击“添加应用”，可选择 exe、快捷方式或 Store 应用，填写名称、路径、进程名和分类。
 - **编辑 / 删除**：在应用卡片上右键，可以编辑、删除或打开所在目录。
@@ -73,7 +74,7 @@ One Step Less是一个 Windows 桌面启动器，把本机安装的 AI 工具集
 在 PowerShell 中执行：
 
 ```powershell
-Get-FileHash .\OneStepLess-Setup-1.3.8.0.exe -Algorithm SHA256
+Get-FileHash .\OneStepLess-Setup-1.3.10.0.exe -Algorithm SHA256
 ```
 
 对照 [SHA256SUMS.txt](https://github.com/nohn3043-arch/One-step-less/releases/latest/download/SHA256SUMS.txt) 中的值。
