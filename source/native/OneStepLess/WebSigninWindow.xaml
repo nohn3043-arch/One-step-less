@@ -1,0 +1,126 @@
+<Window x:Class="OneStepLess.WebSigninWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="网页签到"
+        Width="580"
+        Height="660"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Foreground="{DynamicResource TextBrush}">
+
+    <Border Margin="10" Background="{DynamicResource PanelBgBrush}"
+            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+            CornerRadius="16">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="28" ShadowDepth="8" Opacity="0.28" Color="#000000" />
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="22,16,14,10" MouseLeftButtonDown="Titlebar_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="网页签到" FontSize="17" FontWeight="SemiBold" />
+                        <Button Style="{StaticResource IconButton}" Width="28" Height="28" Margin="8,-3,0,-3"
+                                Click="Settings_Click" ToolTip="签到设置：添加或移除签到的网页">
+                            <Path Data="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.13-0.61l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58c-0.18,0.14-0.23,0.41-0.13,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.13-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"
+                                  Width="15" Height="15" Stretch="Uniform"
+                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        </Button>
+                    </StackPanel>
+                    <TextBlock Text="先在「打开」里登录一次；点「签到」会弹出可见窗口自动关广告并签到；次日自动重置"
+                               FontSize="11" Foreground="{DynamicResource TextWeakBrush}" Margin="0,4,0,0" />
+                </StackPanel>
+                <Button Grid.Column="1" Style="{StaticResource CloseButton}" Click="Close_Click" VerticalAlignment="Top">
+                    <Path Data="M0,0 L10,10 M10,0 L0,10" Width="10" Height="10" Stretch="Fill"
+                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                          StrokeThickness="1.2" />
+                </Button>
+            </Grid>
+
+            <ScrollViewer Grid.Row="1" Margin="22,0,18,10"
+                          VerticalScrollBarVisibility="Hidden"
+                          HorizontalScrollBarVisibility="Disabled"
+                          PanningMode="VerticalOnly">
+                <ItemsControl x:Name="Rows">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0,0,0,8" Padding="14,12" CornerRadius="11"
+                                    Background="{DynamicResource CardBgBrush}"
+                                    BorderBrush="{DynamicResource BorderBrush}"
+                                    BorderThickness="1"
+                                    ToolTip="{Binding Detail}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Name}" FontSize="13.5" FontWeight="SemiBold"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                            <TextBlock Text="{Binding Host}" FontSize="11"
+                                                       Foreground="{DynamicResource TextWeakBrush}"
+                                                       FontFamily="Cascadia Mono, Consolas" />
+                                            <TextBlock Text="{Binding Status}" Foreground="{Binding StatusBrush}"
+                                                       FontSize="11.5" Margin="10,0,0,0" />
+                                            <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource TextWeakBrush}"
+                                                       FontSize="11.5" Margin="9,0,0,0"
+                                                       TextTrimming="CharacterEllipsis" MaxWidth="150" />
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <Button Grid.Column="1" Content="打开"
+                                            Style="{StaticResource GhostButton}"
+                                            Height="28" Padding="12,0" FontSize="12"
+                                            Margin="12,0,0,0" Click="Open_Click"
+                                            ToolTip="在窗口内打开，用于登录或人工签到" />
+
+                                    <Button Grid.Column="2" Content="{Binding ActionText}"
+                                            Style="{StaticResource GhostButton}"
+                                            Height="28" Padding="12,0" FontSize="12"
+                                            Margin="8,0,0,0" Click="Sign_Click"
+                                            IsEnabled="{Binding IsEnabled}" />
+
+                                    <CheckBox Grid.Column="3" Style="{StaticResource ChecklistCheckBox}"
+                                              IsChecked="{Binding IsDone, Mode=OneWay}"
+                                              Click="Done_Click" Margin="12,0,0,0"
+                                              ToolTip="标记今日已完成" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <Grid Grid.Row="2" Margin="22,6,22,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="HintText" Text="" FontSize="11.5"
+                           Foreground="{DynamicResource TextWeakBrush}"
+                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                           Margin="0,0,12,0" />
+                <Button x:Name="OneClickBtn" Grid.Column="1" Content="一键签到"
+                        Style="{StaticResource PrimaryButton}"
+                        Height="34" Padding="20,0" Click="OneClick_Click" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

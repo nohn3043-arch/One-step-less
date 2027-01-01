@@ -1,0 +1,101 @@
+<Window x:Class="OneStepLess.WebCardSettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="网页设置"
+        Width="580"
+        Height="600"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Foreground="{DynamicResource TextBrush}">
+
+    <Window.Resources>
+        <!-- 一行网页卡片：可编辑或彻底删除 -->
+        <DataTemplate x:Key="SiteRowTemplate">
+            <Border Margin="0,0,0,8" Padding="14,10" CornerRadius="11"
+                    Background="{DynamicResource CardBgBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1">
+                <DockPanel LastChildFill="True">
+                    <Button DockPanel.Dock="Right" Content="删除" Click="Delete_Click"
+                            Style="{StaticResource DangerButton}"
+                            Height="26" Padding="11,0" FontSize="12" VerticalAlignment="Center"
+                            ToolTip="从网页清单中删除这张卡片" />
+                    <Button DockPanel.Dock="Right" Content="编辑" Click="Edit_Click"
+                            Style="{StaticResource GhostButton}"
+                            Height="26" Padding="11,0" FontSize="12" Margin="0,0,8,0"
+                            VerticalAlignment="Center"
+                            ToolTip="编辑名称、网址、签到设置等" />
+
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold"
+                                   TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding Host}" FontSize="11" Margin="0,2,0,0"
+                                   Foreground="{DynamicResource TextWeakBrush}"
+                                   FontFamily="Cascadia Mono, Consolas" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Border Margin="10" Background="{DynamicResource PanelBgBrush}"
+            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+            CornerRadius="16">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="28" ShadowDepth="8" Opacity="0.28" Color="#000000" />
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="22,16,14,10" MouseLeftButtonDown="Titlebar_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="网页设置" FontSize="17" FontWeight="SemiBold" />
+                    <TextBlock Text="管理 Web-AI 卡片：可添加、编辑或删除"
+                               FontSize="11" Foreground="{DynamicResource TextWeakBrush}" Margin="0,4,0,0" />
+                </StackPanel>
+                <Button Grid.Column="1" Style="{StaticResource CloseButton}" Click="Close_Click" VerticalAlignment="Top">
+                    <Path Data="M0,0 L10,10 M10,0 L0,10" Width="10" Height="10" Stretch="Fill"
+                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                          StrokeThickness="1.2" />
+                </Button>
+            </Grid>
+
+            <ScrollViewer Grid.Row="1" Margin="22,0,18,10"
+                          VerticalScrollBarVisibility="Hidden"
+                          HorizontalScrollBarVisibility="Disabled"
+                          PanningMode="VerticalOnly">
+                <StackPanel>
+                    <ItemsControl x:Name="Rows" ItemTemplate="{StaticResource SiteRowTemplate}" />
+                    <TextBlock x:Name="EmptyText" Text="还没有网页卡片，点下面「添加网页…」"
+                               FontSize="12" Foreground="{DynamicResource TextWeakBrush}"
+                               Margin="2,2,0,8" Visibility="Collapsed" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <Grid Grid.Row="2" Margin="22,6,22,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="HintText" Text="" FontSize="11.5"
+                           Foreground="{DynamicResource TextWeakBrush}"
+                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                           Margin="0,0,12,0" />
+                <Button Grid.Column="1" Content="添加网页…" Style="{StaticResource PrimaryButton}"
+                        Height="34" Padding="20,0" Click="AddNew_Click" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

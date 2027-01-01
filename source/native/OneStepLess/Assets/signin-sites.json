@@ -1,0 +1,14 @@
+{
+  "sites": [
+    { "id": "chatglm", "name": "智谱清言", "appId": "chatglm" },
+    { "id": "doubao", "name": "豆包", "appId": "doubao" },
+    { "id": "trae", "name": "TRAE CN", "appId": "trae-cn" },
+    { "id": "zcode", "name": "ZCode", "appId": "zcode" },
+    { "id": "astudio", "name": "AStudio", "appId": "astudio" },
+    { "id": "lobsterai", "name": "LobsterAI", "appId": "lobsterai" },
+    { "id": "workbuddy", "name": "WorkBuddy", "appId": "workbuddy" },
+    { "id": "mobileclaw", "name": "MobileClaw", "appId": "mobileclaw" },
+    { "id": "lingxi", "name": "灵犀", "appId": "lingxi" },
+    { "id": "raccoon", "name": "商汤小浣熊", "appId": "raccoon" }
+  ]
+}

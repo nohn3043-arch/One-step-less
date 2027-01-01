@@ -1,0 +1,99 @@
+{
+  "sites": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "url": "https://chatgpt.com/",
+      "note": "OpenAI 对话与推理",
+      "enabled": true
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "url": "https://claude.ai/",
+      "note": "Anthropic 长文本与编程",
+      "enabled": true
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "url": "https://gemini.google.com/",
+      "note": "Google 多模态助手",
+      "enabled": true
+    },
+    {
+      "id": "doubao",
+      "name": "豆包",
+      "url": "https://www.doubao.com/chat/",
+      "note": "字节跳动对话助手",
+      "enabled": true
+    },
+    {
+      "id": "qianwen",
+      "name": "通义千问",
+      "url": "https://www.tongyi.com/",
+      "note": "阿里云通义网页版",
+      "enabled": true
+    },
+    {
+      "id": "yuanbao",
+      "name": "腾讯元宝",
+      "url": "https://yuanbao.tencent.com/",
+      "note": "腾讯混元对话助手",
+      "enabled": true
+    },
+    {
+      "id": "chatglm",
+      "name": "智谱清言",
+      "url": "https://chatglm.cn/",
+      "note": "智谱 GLM 网页版",
+      "enabled": true
+    },
+    {
+      "id": "yiyan",
+      "name": "文心一言",
+      "url": "https://yiyan.baidu.com/",
+      "note": "百度文心大模型",
+      "enabled": true
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi",
+      "url": "https://www.kimi.com/",
+      "note": "月之暗面长文本助手",
+      "enabled": true
+    },
+    {
+      "id": "raccoon",
+      "name": "商汤小浣熊",
+      "url": "https://office.xiaohuanxiong.com/home",
+      "note": "办公与数据分析",
+      "enabled": true
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "url": "https://chat.deepseek.com/",
+      "note": "深度求索对话与推理",
+      "enabled": true
+    },
+    {
+      "id": "jimeng",
+      "name": "即梦 AI",
+      "url": "https://jimeng.jianying.com/",
+      "note": "字节跳动图像与视频生成",
+      "enabled": true
+    },
+    {
+      "id": "lingxi",
+      "name": "WPS 灵犀",
+      "url": "https://lingxi.kdocs.cn/activity/growth-plan?sourceApp=desktop&jumpfrom=clawapp",
+      "note": "成长计划 · 每日登录领智点",
+      "icon": null,
+      "signinScript": "(() => {\n  const norm = s => (s || '').replace(/\\s+/g, '');\n  const vis = el => {\n    const r = el.getBoundingClientRect(), s = getComputedStyle(el);\n    return r.width > 1 && r.height > 1 && s.visibility !== 'hidden'\n      && s.display !== 'none' && Number(s.opacity) > 0;\n  };\n  const txt = el => norm(el.innerText || el.textContent || '');\n  const hit = el => {\n    try { el.scrollIntoView({ block: 'center' }); } catch (e) {}\n    el.click();\n  };\n  const body = norm(document.body ? document.body.innerText : '');\n  if (location.hostname.indexOf('account.') >= 0 || /微信扫码登录|登录后开启成长计划/.test(body)) {\n    return { ok: false, msg: '未登录：先点「打开」登录 WPS 账号，再回来签到' };\n  }\n  if (/当前登录的是企业账号|当前账号暂未开放/.test(body)) {\n    return { ok: false, msg: '当前账号暂未开放成长计划，请切换个人账号或在任务中心签到' };\n  }\n\n  const box = document.querySelector('.growth-login-rewards');\n  if (box) {\n    const btns = [...box.querySelectorAll('button.login-reward-claim')].filter(vis);\n    const btn = btns.find(b => !b.disabled);\n    if (btn) {\n      const label = txt(btn) || '立即领取';\n      hit(btn);\n      return { ok: true, msg: '已点击每日登录礼「' + label + '」，请在成长计划页核验智点' };\n    }\n    if (btns.length) {\n      const labels = btns.map(txt).join(' ');\n      if (/已达上限|本月已领满/.test(labels + txt(box))) {\n        return { ok: true, msg: '本月登录奖励已领满' };\n      }\n      if (/今日已领|已领取/.test(labels + txt(box))) {\n        return { ok: true, msg: '今日登录奖励已领取' };\n      }\n      if (/确认中|领取中/.test(labels)) {\n        return { ok: false, msg: '领取结果确认中，请稍后在成长计划页核验' };\n      }\n    }\n  }\n\n  const all = [...document.querySelectorAll('button, a, [role=\"button\"], div, span')].filter(vis);\n  const els = all.filter(el => !all.some(other => other !== el && other.contains(el)));\n  const action = els.find(el => /^(签到|立即签到|每日签到|去签到|打卡|领取|立即领取|领取奖励)$/.test(txt(el)));\n  if (action) {\n    const label = txt(action);\n    hit(action);\n    return { ok: true, msg: '已点击「' + label + '」，请在原网站核验' };\n  }\n  if (/今日已签|已签到|今日已领/.test(body)) {\n    return { ok: true, msg: '今日已签到/已领取' };\n  }\n  if (/正在加载成长计划/.test(body)) {\n    return { ok: false, msg: '成长计划仍在加载，请稍后重试' };\n  }\n  return { ok: false, msg: '未找到签到入口，请确认已登录且活动仍开放' };\n})()",
+      "signinEnabled": true,
+      "signinKeywords": "立即领取,领取奖励,签到,打卡",
+      "enabled": true
+    }
+  ]
+}

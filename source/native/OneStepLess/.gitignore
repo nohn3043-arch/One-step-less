@@ -1,0 +1,14 @@
+# build output
+bin/
+obj/
+publish/
+artifacts/
+
+# signing material, never commit
+*.pfx
+*.cer
+*.pvk
+
+# local logs and previews
+*.log
+ui-preview*.png

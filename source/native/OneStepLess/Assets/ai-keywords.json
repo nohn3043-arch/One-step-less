@@ -1,0 +1,25 @@
+{
+  "keywords": [
+    "ai", "a.i.", "gpt", "chatgpt", "claude", "copilot", "gemini", "bard",
+    "llm", "ollama", "lm studio", "chatglm", "deepseek", "qwen", "kimi",
+    "perplexity", "grok", "cursor", "windsurf", "codeium", "tabnine",
+    "trae", "codebuddy", "qoder", "zcode", "opencode", "antigravity",
+    "minimax", "doubao", "豆包", "通义", "千问", "qianwen", "文心", "元宝",
+    "yuanbao", "智谱", "zhipu", "清言", "星火", "讯飞", "iflytek",
+    "商汤", "sensetime", "小浣熊", "raccoon", "书生", "端砚", "inkstone",
+    "妙手", "lingxi", "灵犀", "marvis", "today", "loomy", "workbuddy",
+    "lobster", "dola", "astudio", "mobileclaw", "agnes", "autoclaw",
+    "quickwork", "amazon quick", "aws quick"
+  ],
+  "programming": [
+    "trae", "codebuddy", "qoder", "zcode", "opencode", "antigravity",
+    "copilot", "cursor", "windsurf", "codeium", "tabnine", "minimax code",
+    "ide", "编程"
+  ],
+  "chat": [
+    "chat", "gpt", "claude", "gemini", "doubao", "豆包", "qwen", "千问",
+    "qianwen", "yuanbao", "元宝", "zhipu", "智谱", "清言", "chatglm",
+    "ollama", "灵犀", "lingxi", "marvis", "dola", "workbuddy", "lobster",
+    "today", "loomy", "商汤", "小浣熊", "raccoon"
+  ]
+}

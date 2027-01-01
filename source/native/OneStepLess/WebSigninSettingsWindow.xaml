@@ -1,0 +1,126 @@
+<Window x:Class="OneStepLess.WebSigninSettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="签到设置"
+        Width="580"
+        Height="600"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Foreground="{DynamicResource TextBrush}">
+
+    <Window.Resources>
+        <!-- 一行网页：参与签到的显示「移除」，没参与的显示「加入」 -->
+        <DataTemplate x:Key="SiteRowTemplate">
+            <Border Margin="0,0,0,8" Padding="14,10" CornerRadius="11"
+                    Background="{DynamicResource CardBgBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1">
+                <DockPanel LastChildFill="True">
+                    <Button DockPanel.Dock="Right" Content="移除" Click="Remove_Click"
+                            Height="26" Padding="11,0" FontSize="12" VerticalAlignment="Center"
+                            ToolTip="移出签到清单，主页的网页卡片保留">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource DangerButton}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SigninEnabled}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <Button DockPanel.Dock="Right" Content="加入" Click="AddExisting_Click"
+                            Height="26" Padding="11,0" FontSize="12" VerticalAlignment="Center"
+                            ToolTip="加入签到清单">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource GhostButton}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SigninEnabled}" Value="False">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold"
+                                   TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding Host}" FontSize="11" Margin="0,2,0,0"
+                                   Foreground="{DynamicResource TextWeakBrush}"
+                                   FontFamily="Cascadia Mono, Consolas" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Border Margin="10" Background="{DynamicResource PanelBgBrush}"
+            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+            CornerRadius="16">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="28" ShadowDepth="8" Opacity="0.28" Color="#000000" />
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="22,16,14,10" MouseLeftButtonDown="Titlebar_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="签到设置" FontSize="17" FontWeight="SemiBold" />
+                    <TextBlock Text="添加或移除参与签到的网页；移除不影响主页的网页卡片"
+                               FontSize="11" Foreground="{DynamicResource TextWeakBrush}" Margin="0,4,0,0" />
+                </StackPanel>
+                <Button Grid.Column="1" Style="{StaticResource CloseButton}" Click="Close_Click" VerticalAlignment="Top">
+                    <Path Data="M0,0 L10,10 M10,0 L0,10" Width="10" Height="10" Stretch="Fill"
+                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                          StrokeThickness="1.2" />
+                </Button>
+            </Grid>
+
+            <ScrollViewer Grid.Row="1" Margin="22,0,18,10"
+                          VerticalScrollBarVisibility="Hidden"
+                          HorizontalScrollBarVisibility="Disabled"
+                          PanningMode="VerticalOnly">
+                <StackPanel>
+                    <TextBlock Text="参与签到" FontSize="12" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextDimBrush}" Margin="0,0,0,8" />
+                    <ItemsControl x:Name="EnabledRows" ItemTemplate="{StaticResource SiteRowTemplate}" />
+                    <TextBlock x:Name="EnabledEmptyText" Text="还没有参与签到的网页"
+                               FontSize="12" Foreground="{DynamicResource TextWeakBrush}" Margin="2,2,0,8" />
+
+                    <TextBlock x:Name="DisabledTitle" Text="未参与签到" FontSize="12" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextDimBrush}" Margin="0,14,0,8" />
+                    <ItemsControl x:Name="DisabledRows" ItemTemplate="{StaticResource SiteRowTemplate}" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <Grid Grid.Row="2" Margin="22,6,22,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="HintText" Text="" FontSize="11.5"
+                           Foreground="{DynamicResource TextWeakBrush}"
+                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                           Margin="0,0,12,0" />
+                <Button Grid.Column="1" Content="添加签到网页…" Style="{StaticResource PrimaryButton}"
+                        Height="34" Padding="20,0" Click="AddNew_Click" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

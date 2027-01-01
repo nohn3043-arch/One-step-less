@@ -1,0 +1,140 @@
+<Window x:Class="OneStepLess.EditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="编辑应用"
+        Width="560"
+        Height="760"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Foreground="{DynamicResource TextBrush}">
+
+    <Border Margin="10" Background="{DynamicResource PanelBgBrush}"
+            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+            CornerRadius="16">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="28" ShadowDepth="8" Opacity="0.28" Color="#000000" />
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="22,16,14,10" MouseLeftButtonDown="Titlebar_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="TitleText" Text="编辑应用" FontSize="17" FontWeight="SemiBold"
+                           VerticalAlignment="Center" />
+                <Button Grid.Column="1" Style="{StaticResource CloseButton}" Click="Cancel_Click">
+                    <TextBlock Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="10" />
+                </Button>
+            </Grid>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden"
+                          HorizontalScrollBarVisibility="Disabled"
+                          PanningMode="VerticalOnly" Margin="22,0,18,0">
+                <StackPanel>
+                    <StackPanel Margin="0,0,0,12">
+                        <TextBlock Text="名称" Style="{StaticResource FormLabel}" />
+                        <TextBox x:Name="NameBox" Style="{StaticResource BaseTextBox}" TextChanged="Name_TextChanged" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,12">
+                        <TextBlock Text="显示名称（可选，卡片上展示的纯工具名，如「Copilot」）" Style="{StaticResource FormLabel}" />
+                        <TextBox x:Name="DisplayBox" Style="{StaticResource BaseTextBox}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,12">
+                        <TextBlock Text="类型" Style="{StaticResource FormLabel}" />
+                        <ComboBox x:Name="TypeBox" SelectedValuePath="Tag" SelectionChanged="Type_SelectionChanged">
+                            <ComboBoxItem Content="本地程序 (exe)" Tag="exe" />
+                            <ComboBoxItem Content="Microsoft Store 应用 (UWP)" Tag="uwp" />
+                            <ComboBoxItem Content="网页" Tag="web" />
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ExePanel" Margin="0,0,0,12">
+                        <TextBlock Text="程序路径" Style="{StaticResource FormLabel}" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="PathBox" Style="{StaticResource BaseTextBox}" />
+                            <Button Grid.Column="1" Content="浏览…" Style="{StaticResource GhostButton}"
+                                    Margin="8,0,0,0" Padding="12,0" Click="PickExe_Click" />
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ArgsPanel" Margin="0,0,0,12">
+                        <TextBlock Text="启动参数（可选）" Style="{StaticResource FormLabel}" />
+                        <TextBox x:Name="ArgsBox" Style="{StaticResource BaseTextBox}" />
+                    </StackPanel>
+
+                    <StackPanel x:Name="UwpPanel" Margin="0,0,0,12" Visibility="Collapsed">
+                        <TextBlock Text="AUMID（格式：包名!应用ID）" Style="{StaticResource FormLabel}" />
+                        <TextBox x:Name="AumidBox" Style="{StaticResource BaseTextBox}" />
+                    </StackPanel>
+
+                    <StackPanel x:Name="WebPanel" Margin="0,0,0,12" Visibility="Collapsed">
+                        <TextBlock Text="网址" Style="{StaticResource FormLabel}" />
+                        <TextBox x:Name="UrlBox" Style="{StaticResource BaseTextBox}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,12">
+                        <TextBlock Text="进程名（逗号分隔，用于状态探测）" Style="{StaticResource FormLabel}" />
+                        <TextBox x:Name="ProcBox" Style="{StaticResource BaseTextBox}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,12">
+                        <TextBlock Text="厂商" Style="{StaticResource FormLabel}" />
+                        <TextBox x:Name="NoteBox" Style="{StaticResource BaseTextBox}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,8">
+                        <TextBlock Text="图标" Style="{StaticResource FormLabel}" />
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="40" Height="40" CornerRadius="10"
+                                    Background="{DynamicResource IconBgBrush}"
+                                    BorderBrush="{DynamicResource BorderBrush}"
+                                    BorderThickness="1" Margin="0,0,10,0">
+                                <Grid>
+                                    <TextBlock x:Name="IconFallback" FontSize="17" FontWeight="Bold"
+                                               Foreground="{DynamicResource AccentSolidBrush}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <Image x:Name="IconImage" Stretch="Uniform" Margin="3" />
+                                </Grid>
+                            </Border>
+                            <Button Content="上传图片…" Style="{StaticResource GhostButton}"
+                                    Padding="12,0" Click="PickIcon_Click" />
+                            <Button Content="恢复默认" Style="{StaticResource GhostButton}"
+                                    Padding="12,0" Margin="8,0,0,0" Click="ClearIcon_Click" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Grid Grid.Row="2" Margin="22,12,22,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button x:Name="DeleteBtn" Content="删除" Style="{StaticResource DangerButton}"
+                        Click="Delete_Click" Visibility="Collapsed" />
+                <Button Grid.Column="2" Content="取消" Style="{StaticResource GhostButton}"
+                        Click="Cancel_Click" IsCancel="True" />
+                <Button Grid.Column="3" Content="保存" Style="{StaticResource PrimaryButton}"
+                        Margin="10,0,0,0" Padding="20,7" Click="Save_Click" IsDefault="True" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

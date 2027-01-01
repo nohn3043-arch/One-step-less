@@ -1,0 +1,5 @@
+bin/
+obj/
+publish-win-x64/
+*.user
+.vs/
