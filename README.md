@@ -62,6 +62,7 @@ One Step Less是一个 Windows 桌面启动器，把本机安装的 AI 工具集
 - 网页图标：`%APPDATA%\one-step-less\web-icons\`
 - 网页签到状态：`%APPDATA%\one-step-less\web-signin-state.json`
 - 扫描日志：`%APPDATA%\one-step-less\scan.log`
+- 自定义扫描关键词：`%APPDATA%\one-step-less\ai-keywords.json`（可选，不存在时只用内置关键词）
 
 卸载应用不会自动删除这些配置；需要彻底清理时，手动删除 `%APPDATA%\one-step-less` 即可。
 
@@ -81,9 +82,9 @@ Get-FileHash .\OneStepLess-Setup-1.3.10.0.exe -Algorithm SHA256
 
 ## 说明
 
-- 这个仓库只公开发布安装包，不包含源代码。
+- 源码在本仓库的 `source/` 目录：`source/native/OneStepLess` 是应用工程，`source/native/installer` 是安装脚本。
 - 安装包为自包含构建，无需安装 .NET 运行时；不需要签名证书，用户直接双击安装即可。
-- 自动扫描按 `Assets/ai-keywords.json` 的关键词识别 AI 工具；没有识别到的应用可以在“添加应用”里手动加入。
+- 自动扫描按 `Assets/ai-keywords.json` 的关键词识别 AI 工具；没有识别到的应用可以在“添加应用”里手动加入。想补充关键词，在 `%APPDATA%\one-step-less\ai-keywords.json` 里写入 `{"keywords": ["关键词"]}`，与内置关键词合并生效，下次启动扫描时读取，不需要重装或升级。
 - 签到清单按 `signin-sites.json` 读取：`appId` 对应应用清单里的 `id`；把某条的 `enabled` 设为 `false` 可临时隐藏而不用删除。
 
 

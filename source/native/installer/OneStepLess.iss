@@ -4,8 +4,8 @@
 #define MyAppVersion "1.3.10.0"
 #define MyAppPublisher "One Step Less"
 #define MyAppExeName "OneStepLess.exe"
-#define PublishDir "C:\Users\q3265\Documents\github\One-step-less-source\native\publish-win-x64"
-#define IconFile "C:\Users\q3265\Documents\github\One-step-less-source\native\OneStepLess\Assets\logo.ico"
+#define PublishDir "C:\Users\q3265\Documents\github\One-step-less\source\native\publish-win-x64"
+#define IconFile "C:\Users\q3265\Documents\github\One-step-less\source\native\OneStepLess\Assets\logo.ico"
 
 [Setup]
 AppId={{3BBA4241-40AD-4251-9BB3-E567E5CF16E2}

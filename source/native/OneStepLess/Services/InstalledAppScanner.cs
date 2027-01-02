@@ -40,7 +40,7 @@ public static class InstalledAppScanner
         "商汤", "sensetime", "小浣熊", "raccoon", "书生", "端砚", "inkstone",
         "妙手", "lingxi", "灵犀", "marvis", "today", "loomy", "workbuddy",
         "lobster", "dola", "astudio", "mobileclaw", "agnes", "autoclaw",
-        "quickwork", "amazon quick", "aws quick",
+        "quickwork", "amazon quick", "aws quick", "code", "agent", "bosagent",
     };
 
     private static readonly string[] BuiltinProgramming =
@@ -175,21 +175,50 @@ public static class InstalledAppScanner
             try
             {
                 var path = Path.Combine(AppContext.BaseDirectory, "Assets", "ai-keywords.json");
-                if (!File.Exists(path)) return _config = fallback;
+                if (!File.Exists(path)) return _config = WithUserKeywords(fallback);
 
                 var parsed = JsonSerializer.Deserialize<KeywordConfig>(
                     File.ReadAllText(path),
                     new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-                if (parsed == null || parsed.Keywords.Length == 0) return _config = fallback;
+                if (parsed == null || parsed.Keywords.Length == 0) return _config = WithUserKeywords(fallback);
 
                 if (parsed.Programming.Length == 0) parsed.Programming = BuiltinProgramming;
                 if (parsed.Chat.Length == 0) parsed.Chat = BuiltinChat;
-                return _config = parsed;
+                return _config = WithUserKeywords(parsed);
             }
             catch
             {
-                return _config = fallback;
+                return _config = WithUserKeywords(fallback);
             }
+        }
+    }
+
+    /// <summary>
+    /// 用户补充的关键词：读取 %APPDATA%\one-step-less\ai-keywords.json（格式同内置表，如 {"keywords": ["xxx"]}），
+    /// 与内置关键词取并集，不需要重新发版。文件不存在、为空或写坏了都不影响内置表。
+    /// </summary>
+    private static KeywordConfig WithUserKeywords(KeywordConfig config)
+    {
+        try
+        {
+            var path = Path.Combine(UserDataDir(), "ai-keywords.json");
+            if (!File.Exists(path)) return config;
+
+            var user = JsonSerializer.Deserialize<KeywordConfig>(
+                File.ReadAllText(path),
+                new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            if (user?.Keywords == null || user.Keywords.Length == 0) return config;
+
+            config.Keywords = config.Keywords
+                .Concat(user.Keywords.Where(keyword => !string.IsNullOrWhiteSpace(keyword)))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToArray();
+            return config;
+        }
+        catch
+        {
+            // 用户文件有问题时退回内置表
+            return config;
         }
     }
 
@@ -632,11 +661,14 @@ public static class InstalledAppScanner
         }
     }
 
+    private static string UserDataDir()
+        => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "one-step-less");
+
     private static void WriteScanLog(List<AppEntry> apps, int discovered, int added, int updated)
     {
         try
         {
-            var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "one-step-less");
+            var dir = UserDataDir();
             Directory.CreateDirectory(dir);
             var lines = new List<string>
             {

@@ -63,6 +63,7 @@ Everything stays local:
 - Web card icons: `%APPDATA%\one-step-less\web-icons\`
 - Web sign-in state: `%APPDATA%\one-step-less\web-signin-state.json`
 - Scan log: `%APPDATA%\one-step-less\scan.log`
+- Custom scan keywords: `%APPDATA%\one-step-less\ai-keywords.json` (optional; only the built-in list is used when it is absent)
 
 Uninstalling the app does not remove these files. Delete `%APPDATA%\one-step-less` manually if you want a clean reset.
 
@@ -82,10 +83,10 @@ Compare the result with [SHA256SUMS.txt](SHA256SUMS.txt).
 
 ## Notes
 
-- This repository publishes the installer only; source code is not included.
+- The source code lives in this repository under `source/`: `source/native/OneStepLess` is the app project and `source/native/installer` holds the installer script.
 - The installer is a self-contained build; no .NET runtime and no signing certificate are
   required — users just double-click and install.
-- Automatic discovery uses the keyword list in `Assets/ai-keywords.json`. Apps that are not recognized can be added manually with **Add app**.
+- Automatic discovery uses the keyword list in `Assets/ai-keywords.json`. Apps that are not recognized can be added manually with **Add app**. To add keywords of your own, write `{"keywords": ["..."]}` to `%APPDATA%\one-step-less\ai-keywords.json`; they are merged with the built-in list the next time the scan runs, without reinstalling.
 - The sign-in checklist is read from `signin-sites.json`: `appId` matches the `id` in the app list; set `enabled` to `false` to hide an entry without deleting it.
 
 
