@@ -1,7 +1,7 @@
 ; One Step Less - Inno Setup 安装脚本
 ; 自包含目录版打包，支持自选安装目录
 #define MyAppName "One Step Less"
-#define MyAppVersion "1.3.10.0"
+#define MyAppVersion "1.3.11.0"
 #define MyAppPublisher "One Step Less"
 #define MyAppExeName "OneStepLess.exe"
 #define PublishDir "C:\Users\q3265\Documents\github\One-step-less\source\native\publish-win-x64"
